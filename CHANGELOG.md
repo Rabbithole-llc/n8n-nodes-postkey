@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- **Note** (Video Edit: Update) moved into an **Update Fields** collection, like the other optional fields.
+
 ## 0.1.1
 
 - Optional fields moved into an **Options** collection: **Close After** (Conversation: Reply), **Title** (Media:

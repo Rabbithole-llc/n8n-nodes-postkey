@@ -201,7 +201,7 @@ export class Postkey implements INodeType {
 					} else if (operation === 'update') {
 						const ops = jsonOf(this, this.getNodeParameter('changes', i), 'Changes', i);
 						if (!Array.isArray(ops) || !ops.length) throw new NodeOperationError(this.getNode(), "'Changes' has no changes", { description: "Give 'Changes' a JSON list with at least one object that has an op.", itemIndex: i });
-						const note = this.getNodeParameter('changeNote', i, '') as string;
+						const note = ((this.getNodeParameter('updateEditOptions', i, {}) as IDataObject).note as string) || '';
 						result = (await write('POST', `/edits/${idOf('editId')}/changes`, { ops, ...(note ? { note } : {}) })).body;
 					} else result = (await write('POST', `/edits/${idOf('editId')}/undo`, { change_id: this.getNodeParameter('changeId', i) as string })).body;
 				} else if (resource === 'videoEditTemplate') {

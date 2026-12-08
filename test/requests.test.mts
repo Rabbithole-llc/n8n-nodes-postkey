@@ -65,7 +65,7 @@ test('Video Edit: Get, Update and Undo Change', async () => {
 	const got = await run({ resource: 'videoEdit', operation: 'get', editId: ID, editGetOptions: { render: true, page: 2 } });
 	assert.equal(got.sent.path, `/api/v1/edits/${ID}`);
 	assert.deepEqual(got.sent.query, { render: 'true', page: '2' });
-	const changed = await run({ resource: 'videoEdit', operation: 'update', editId: ID, changes: '[{"op":"set_title","title":"New"}]', changeNote: 'Shorter title' });
+	const changed = await run({ resource: 'videoEdit', operation: 'update', editId: ID, changes: '[{"op":"set_title","title":"New"}]', updateEditOptions: { note: 'Shorter title' } });
 	assert.equal(changed.sent.path, `/api/v1/edits/${ID}/changes`);
 	assert.deepEqual(changed.sent.body, { ops: [{ op: 'set_title', title: 'New' }], note: 'Shorter title' });
 	await assert.rejects(run({ resource: 'videoEdit', operation: 'update', editId: ID, changes: '[{' }), /'Changes' is not valid JSON/);
