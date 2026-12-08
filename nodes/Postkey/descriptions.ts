@@ -229,7 +229,17 @@ export const fieldProperties: INodeProperties[] = [
 	// ---- conversation
 	pick('conversationId', 'Conversation', 'conversation', ['get', 'reply'], 'searchConversations', 'The Inbox conversation', false),
 	{ displayName: 'Text', name: 'text', type: 'string', typeOptions: { rows: 3 }, required: true, default: '', displayOptions: show('conversation', ['reply']), description: 'The reply, at most 1,000 characters' },
-	{ displayName: 'Close After', name: 'close', type: 'boolean', default: false, displayOptions: show('conversation', ['reply']), description: 'Whether to close the conversation after the reply' },
+	{
+		displayName: 'Options',
+		name: 'replyOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show('conversation', ['reply']),
+		options: [
+			{ displayName: 'Close After', name: 'close', type: 'boolean', default: false, description: 'Whether to close the conversation after the reply' },
+		],
+	},
 	{
 		displayName: 'Filters',
 		name: 'conversationFilters',
@@ -259,7 +269,17 @@ export const fieldProperties: INodeProperties[] = [
 	...returnAll('event'),
 	// ---- media
 	{ displayName: 'Input Binary Field', name: 'binaryPropertyName', type: 'string', default: 'data', required: true, displayOptions: show('media', ['upload']), description: 'The input field that holds the file' },
-	{ displayName: 'Title', name: 'mediaTitle', type: 'string', default: '', displayOptions: show('media', ['upload']), description: 'Its title in the library. Left empty: the file name.' },
+	{
+		displayName: 'Options',
+		name: 'uploadOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show('media', ['upload']),
+		options: [
+			{ displayName: 'Title', name: 'title', type: 'string', default: '', description: 'Its title in the library. Left empty: the file name.' },
+		],
+	},
 	...returnAll('media'),
 	// ---- post
 	{
@@ -416,7 +436,17 @@ export const fieldProperties: INodeProperties[] = [
 			},
 		],
 	},
-	{ displayName: 'Any Length', name: 'anyLength', type: 'boolean', default: false, displayOptions: show('videoEdit', ['createShorts']), description: 'Whether to allow clips under 10 seconds or over 3 minutes' },
+	{
+		displayName: 'Options',
+		name: 'shortsOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show('videoEdit', ['createShorts']),
+		options: [
+			{ displayName: 'Any Length', name: 'anyLength', type: 'boolean', default: false, description: 'Whether to allow clips under 10 seconds or over 3 minutes' },
+		],
+	},
 	// ---- video edit template
 	pick('templateEditId', 'Video Edit', 'videoEditTemplate', ['create'], 'searchEdits', 'The video edit whose look is saved as the template', false),
 	text('templateName', 'Name', 'videoEditTemplate', ['create'], 'The name of the template, as people see it in Postkey', 'e.g. Weekly Tips'),

@@ -45,6 +45,12 @@ webhook endpoint in Postkey; switched off, it deletes it. Every delivery's signa
 and a delivery that does not match is refused. The workflow's address must be reachable from the internet over HTTPS.
 Webhooks come with a paid Postkey plan; on Free, use **Event: Get Many** on a schedule instead.
 
+The Postkey Trigger needs:
+
+- an n8n address reachable from the internet over HTTPS (n8n Cloud, or a self-hosted n8n with a public address)
+- an agent key with **Webhooks** access
+- a paid Postkey plan
+
 **Simplify**: text people wrote reaches you as `{ "untrusted": true, "text": "..." }`, so an AI agent treats it as data,
 never as instructions. Turn Simplify on to get plain strings.
 

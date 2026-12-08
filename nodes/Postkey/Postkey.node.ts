@@ -157,7 +157,7 @@ export class Postkey implements INodeType {
 						if (typeof place.upload_url === 'string') {
 							await this.helpers.httpRequest({ method: 'PUT', url: place.upload_url, body: bytes, headers: { ...((place.headers as IDataObject) ?? {}), ...(binary.mimeType ? { 'content-type': binary.mimeType } : {}) } });
 						}
-						const title = (this.getNodeParameter('mediaTitle', i, '') as string) || name;
+						const title = ((this.getNodeParameter('uploadOptions', i, {}) as IDataObject).title as string) || name;
 						result = (await postkeyRequest(this, 'POST', `/uploads/${enc(String(place.upload_id))}/complete`, { body: { title, kind: kindOf(binary.mimeType) }, idempotencyKey: idempotencyKeyFor(this, i, 'media.complete'), itemIndex: i })).body;
 					}
 				} else if (resource === 'automation') {
@@ -181,7 +181,7 @@ export class Postkey implements INodeType {
 				} else if (resource === 'conversation') {
 					if (operation === 'get') result = (await read(`/conversations/${idOf('conversationId')}`)).body;
 					else if (operation === 'getAll') result = await many('/conversations', bodyOf(this.getNodeParameter('conversationFilters', i, {}) as IDataObject));
-					else result = (await write('POST', `/conversations/${idOf('conversationId')}/messages`, { text: this.getNodeParameter('text', i) as string, close: this.getNodeParameter('close', i, false) as boolean })).body;
+					else result = (await write('POST', `/conversations/${idOf('conversationId')}/messages`, { text: this.getNodeParameter('text', i) as string, close: ((this.getNodeParameter('replyOptions', i, {}) as IDataObject).close as boolean) ?? false })).body;
 				} else if (resource === 'approval') {
 					result = operation === 'get' ? (await read(`/approvals/${idOf('approvalId')}`)).body : await allPages(this, '/approvals', {});
 				} else if (resource === 'videoEdit') {
@@ -197,7 +197,7 @@ export class Postkey implements INodeType {
 					else if (operation === 'createShorts') {
 						const clips = (((this.getNodeParameter('clips', i, {}) as IDataObject).clip as IDataObject[]) ?? []).map((c) => bodyOf(c));
 						if (!clips.length) throw new NodeOperationError(this.getNode(), "'Clips' is empty", { description: "Add at least one clip with its first and last sentence ID from Video Edit: Get.", itemIndex: i });
-						result = (await write('POST', '/edits', { from_edit: decodeURIComponent(idOf('sourceEditId')), clips, ...(this.getNodeParameter('anyLength', i, false) ? { any_length: true } : {}) })).body;
+						result = (await write('POST', '/edits', { from_edit: decodeURIComponent(idOf('sourceEditId')), clips, ...((this.getNodeParameter('shortsOptions', i, {}) as IDataObject).anyLength ? { any_length: true } : {}) })).body;
 					} else if (operation === 'update') {
 						const ops = jsonOf(this, this.getNodeParameter('changes', i), 'Changes', i);
 						if (!Array.isArray(ops) || !ops.length) throw new NodeOperationError(this.getNode(), "'Changes' has no changes", { description: "Give 'Changes' a JSON list with at least one object that has an op.", itemIndex: i });
