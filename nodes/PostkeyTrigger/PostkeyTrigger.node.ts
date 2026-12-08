@@ -52,13 +52,6 @@ export class PostkeyTrigger implements INodeType {
 		],
 		properties: [
 			{
-				displayName:
-					'Postkey sends each event to this workflow’s address. The address must be reachable from the internet over HTTPS (n8n Cloud, or a self-hosted n8n with a public address). The agent key needs the Webhooks access, and webhooks come with a paid Postkey plan.',
-				name: 'notice',
-				type: 'notice',
-				default: '',
-			},
-			{
 				displayName: 'Events',
 				name: 'events',
 				type: 'multiOptions',

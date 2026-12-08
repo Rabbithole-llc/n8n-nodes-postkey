@@ -56,7 +56,7 @@ test('Video Edit: Clone Style sends the template name and exactly one video', as
 });
 
 test('Video Edit: Create Shorts sends the clips, and refuses none', async () => {
-	const { sent } = await run({ resource: 'videoEdit', operation: 'createShorts', sourceEditId: ID, clips: { clip: [{ from: 's1', to: 's4', title: 'The hook', reason: '' }] }, anyLength: true });
+	const { sent } = await run({ resource: 'videoEdit', operation: 'createShorts', sourceEditId: ID, clips: { clip: [{ from: 's1', to: 's4', title: 'The hook', reason: '' }] }, shortsOptions: { anyLength: true } });
 	assert.deepEqual(sent.body, { from_edit: ID, clips: [{ from: 's1', to: 's4', title: 'The hook' }], any_length: true });
 	await assert.rejects(run({ resource: 'videoEdit', operation: 'createShorts', sourceEditId: ID, clips: {} }), /'Clips' is empty/);
 });
@@ -113,4 +113,12 @@ test('the pickers: one page a call, named for people, searched by the list or on
 test('a post goes to the ticked social accounts, as a list', async () => {
 	const { sent } = await run({ resource: 'post', operation: 'create', postType: 'text', postFields: { caption: 'Hello', social_account_ids: ['a1', 'a2'] } });
 	assert.deepEqual(sent.body, { type: 'text', caption: 'Hello', social_account_ids: ['a1', 'a2'] });
+});
+
+test('Conversation: Reply reads Close After from Options', async () => {
+	const closed = await run({ resource: 'conversation', operation: 'reply', conversationId: ID, text: 'Thanks!', replyOptions: { close: true } });
+	assert.equal(closed.sent.path, `/api/v1/conversations/${ID}/messages`);
+	assert.deepEqual(closed.sent.body, { text: 'Thanks!', close: true });
+	const open = await run({ resource: 'conversation', operation: 'reply', conversationId: ID, text: 'Thanks!' });
+	assert.deepEqual(open.sent.body, { text: 'Thanks!', close: false });
 });

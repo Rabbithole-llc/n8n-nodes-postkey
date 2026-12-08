@@ -101,7 +101,7 @@ test('the trigger: switched on it makes its endpoint, a delivery\'s signature is
 });
 
 test('a file from the input goes to the media library (the place, the bytes, the finish)', { skip }, async () => {
-	const [media] = await run({ resource: 'media', operation: 'upload', binaryPropertyName: 'data', mediaTitle: 'n8n e2e', __binary: { data: { fileName: 'n8n-e2e.png', mimeType: 'image/png', data: Buffer.alloc(1024) } } });
+	const [media] = await run({ resource: 'media', operation: 'upload', binaryPropertyName: 'data', uploadOptions: { title: 'n8n e2e' }, __binary: { data: { fileName: 'n8n-e2e.png', mimeType: 'image/png', data: Buffer.alloc(1024) } } });
 	const m = media.media as Record<string, unknown>;
 	assert.ok(typeof m.id === 'string');
 	assert.equal(m.kind, 'image');

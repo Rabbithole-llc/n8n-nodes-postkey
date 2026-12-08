@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Optional fields moved into an **Options** collection: **Close After** (Conversation: Reply), **Title** (Media:
+  Upload) and **Any Length** (Video Edit: Create Shorts). Workflows built on 0.1.0 need these set again.
+- The Postkey Trigger no longer shows a setup notice; its requirements are in the README.
+
 ## 0.1.0
 
 - The Postkey node: posts (create, get, update, delete, schedule, unschedule), media upload, DM automations (from a
