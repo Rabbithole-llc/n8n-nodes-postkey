@@ -410,7 +410,17 @@ export const fieldProperties: INodeProperties[] = [
 		placeholder: 'e.g. [{ "op": "set_title", "title": "My Title" }]',
 		description: 'The changes as a JSON list, in order, each an object with an op. They are applied all or nothing. See the <a href="https://postkey.pro/docs/api">API reference</a> for the operations.',
 	},
-	{ displayName: 'Note', name: 'changeNote', type: 'string', default: '', displayOptions: show('videoEdit', ['update']), description: 'What changed and why, in one short sentence. Shown to the person beside the change in Postkey.' },
+	{
+		displayName: 'Update Fields',
+		name: 'updateEditOptions',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: show('videoEdit', ['update']),
+		options: [
+			{ displayName: 'Note', name: 'note', type: 'string', default: '', description: 'What changed and why, in one short sentence. Shown to the person beside the change in Postkey.' },
+		],
+	},
 	text('changeId', 'Change ID', 'videoEdit', ['undoChange'], 'The ID of the change to undo, from the changes of the video edit', 'e.g. 4850775a-6b1c-4f0e-9a51-2a1f6f7c0d11'),
 	pick('sourceEditId', 'Source Video Edit', 'videoEdit', ['createShorts'], 'searchEdits', 'The edit of the long video', false),
 	{

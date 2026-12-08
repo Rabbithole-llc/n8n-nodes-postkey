@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-postkey",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Postkey for n8n: schedule posts, run DM automations, edit videos, tag contacts, reply in the Inbox, and start workflows from Postkey's events.",
 	"license": "MIT",
 	"homepage": "https://postkey.pro/docs/api",
