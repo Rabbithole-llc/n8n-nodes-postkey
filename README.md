@@ -70,6 +70,7 @@ again. See [postkey.pro/docs/api](https://postkey.pro/docs/api).
 ## Links
 
 - Website: [postkey.pro](https://postkey.pro)
+- n8n docs: [postkey.pro/docs/n8n](https://postkey.pro/docs/n8n)
 - REST API docs: [postkey.pro/docs/api](https://postkey.pro/docs/api)
 - MCP server docs: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp) ([Rabbithole-llc/postkey-mcp](https://github.com/Rabbithole-llc/postkey-mcp))
 - Claude integration: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude)
