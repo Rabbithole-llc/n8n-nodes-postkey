@@ -67,6 +67,15 @@ never as instructions. Turn Simplify on to get plain strings.
 The key's limits apply: requests a minute and actions a day (smaller on the Free plan). A `429` says when to try
 again. See [postkey.pro/docs/api](https://postkey.pro/docs/api).
 
+## Links
+
+- Website: [postkey.pro](https://postkey.pro)
+- REST API docs: [postkey.pro/docs/api](https://postkey.pro/docs/api)
+- MCP server docs: [postkey.pro/docs/mcp](https://postkey.pro/docs/mcp) ([Rabbithole-llc/postkey-mcp](https://github.com/Rabbithole-llc/postkey-mcp))
+- Claude integration: [postkey.pro/ai-agents/claude](https://postkey.pro/ai-agents/claude)
+- Instagram messaging rules: [postkey.pro/guides/instagram-messaging-rules](https://postkey.pro/guides/instagram-messaging-rules)
+- Support: [postkey.pro/support](https://postkey.pro/support)
+
 ## License
 
 MIT
